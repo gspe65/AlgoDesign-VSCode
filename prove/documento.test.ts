@@ -42,7 +42,7 @@ const corpus: { nome: string; testo: string }[] = [];
 const caso = (nome: string) => corpus.find((c) => c.nome === nome)?.testo ?? "";
 
 /** I denominatori, misurati sul corpus del contratto 1.1 (la conformità del nucleo): si confrontano, non si derivano. */
-const FILE_DEL_CORPUS = 192;
+const FILE_DEL_CORPUS = 194;
 const VOCI_NELLE_DUE_LINGUE = 74;
 const PROGETTI_CON_VOCI = 37;
 
@@ -225,7 +225,7 @@ describe("nessun id interno sullo schermo", () => {
 // --- Il disegno senza finestra: quello del pacchetto con la misura fissa della conformità, i bollini appaiati alle segnalazioni.
 const misuraFissa = (t: string, stile?: string) => t.length * 7 + (stile === "grassetto" ? t.length : stile === "corsivo" ? t.length / 2 : 0);
 /** Misurati sul corpus del contratto 1.1 (le funzioni come la conformità; i bollini per lingua: 56 nelle due). */
-const FUNZIONI_DEL_CORPUS = 335;
+const FUNZIONI_DEL_CORPUS = 342;
 const BOLLINI_PER_LINGUA = 28;
 
 describe("i bollini del disegno appaiati alle segnalazioni", () => {
@@ -419,7 +419,7 @@ describe("«Salva il codice come…»", () => {
 
 // --- Il clic sulla scheda di una funzione: la riga della sua definizione nel codice.
 /** Misurato sul corpus del contratto 1.1: le funzioni che non sono il programma principale. */
-const FUNZIONI_NON_PRINCIPALI = 143;
+const FUNZIONI_NON_PRINCIPALI = 148;
 
 describe("la riga della definizione di ogni funzione nel codice", () => {
   /** La definizione come la scrive ciascun generatore: il tipo e il nome in C (col corpo che si apre), `def` in Python, la parola

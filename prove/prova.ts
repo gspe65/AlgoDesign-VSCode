@@ -611,10 +611,10 @@ async function nellEditor(eseguibile: string): Promise<void> {
   prova("la scelta ricordata: riaperto, il primo flowchart torna con la sua scelta, non con quella dell'altro", scelte(e.riaperto) === `Python ${testi.lingue.en}` && scelte(e.errato) === `C ${testi.lingue.it}`, `${scelte(e.riaperto)} / ${scelte(e.errato)}`);
 
   const mErr = atteso(originaleErrato, "c", "it");
-  const voceAttesa = mErr.segnalazioni.map((s) => `${s.genere === "errore" ? "!" : "?"}\n${s.testo}\n${s.spiegazione}`);
+  const voceAttesa = mErr.segnalazioni.map((s) => `!\n${s.testo}\n${s.spiegazione}`);
   // `innerText` separa i paragrafi con una riga vuota (il margine del paragrafo): si confronta il testo, non l'impaginazione.
   const vociViste = (e.errato?.voci ?? []).map((v) => v.replace(/\r/g, "").replace(/\n{2,}/g, "\n").trim());
-  prova("le segnalazioni: la segnalazione sulla pagina è intera, col segno, nella forma di AlgoDesign", vociViste.length === 1 && vociViste.join() === voceAttesa.join(), `${JSON.stringify(vociViste)} / ${JSON.stringify(voceAttesa)}`);
+  prova("le segnalazioni: la segnalazione sulla pagina è intera, col segno, nella forma di AlgoDesign (un errore è un tondo)", vociViste.length === 1 && vociViste.join() === voceAttesa.join() && e.errato?.formeDeiSegni.join() === "tondo", `${JSON.stringify(vociViste)} / ${JSON.stringify(voceAttesa)}; ${e.errato?.formeDeiSegni.join()}`);
   prova("le segnalazioni: al posto del codice il rimando alle segnalazioni", e.errato?.codice === null && "assente" in mErr.codice && e.errato?.assente === mErr.codice.assente, `${e.errato?.assente}`);
   const interniSulloSchermo = (testo: string) => (testo.match(/\b(b\d+|f\d+|invalid_step|E\d{3})\b/g) ?? []);
   prova("le segnalazioni: nessun id interno sullo schermo (b1, f1, invalid_step, il numero del codice)", interniSulloSchermo(e.errato?.testoVisibile ?? "b1").length === 0, interniSulloSchermo(e.errato?.testoVisibile ?? "").join(", "));
@@ -734,7 +734,10 @@ async function nellEditor(eseguibile: string): Promise<void> {
   const av = e.avviso;
   const mAv = atteso(originaleAvviso, "c", "it");
   const vAv = mAv.segnalazioni[0];
-  prova("un flowchart con un avviso e nessun errore: in «Problemi» come avviso (non errore), sulla pagina col suo segno, e il codice c'è", mAv.segnalazioni.length === 1 && vAv?.genere === "avviso" && av.problemi.length === 1 && av.problemi[0]?.gravita === 1 && av.problemi[0]?.messaggio === `${vAv.testo} ${vAv.spiegazione}` && (av.pagina?.voci[0] ?? "").startsWith("?") && av.pagina?.codice !== null && av.pagina?.codice === codiceDi(mAv), JSON.stringify([av.problemi, av.pagina?.voci, av.pagina?.codice === null]));
+  // Il bollino dell'avviso nel disegno del nucleo: due poligoni (il contorno del blocco e il triangolo) e nessun cerchio.
+  const gruppoDellAvviso = /<g data-bollino="" [^>]*data-segno="avviso"[^>]*>([\s\S]*?)<\/g>/.exec(av.pagina?.disegno.svg ?? "")?.[1] ?? "";
+  const bollinoDellAvviso = (gruppoDellAvviso.match(/<polygon /g) ?? []).length === 2 && !gruppoDellAvviso.includes("<circle ");
+  prova("un flowchart con un avviso e nessun errore: in «Problemi» come avviso (non errore), sulla pagina col suo segno (un triangolo, come il bollino del disegno), e il codice c'è", mAv.segnalazioni.length === 1 && vAv?.genere === "avviso" && av.problemi.length === 1 && av.problemi[0]?.gravita === 1 && av.problemi[0]?.messaggio === `${vAv.testo} ${vAv.spiegazione}` && (av.pagina?.voci[0] ?? "").startsWith("!") && av.pagina?.formeDeiSegni.join() === "triangolo" && bollinoDellAvviso && av.pagina?.codice !== null && av.pagina?.codice === codiceDi(mAv), JSON.stringify([av.problemi, av.pagina?.voci, av.pagina?.formeDeiSegni, bollinoDellAvviso, av.pagina?.codice === null]));
 
   // --- «Salva il codice come…» (la finestra di Windows sostituita dalle risposte preparate: le domande dicono quando si apre).
   const sv = e.salva;

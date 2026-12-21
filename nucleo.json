@@ -1,17 +1,17 @@
 {
-  "etichetta": "v1.0.1",
+  "etichetta": "v1.1.1",
   "repository": "https://github.com/gilan65/AlgoDesign",
-  "commit": "b0ede265f528358c7222601e0e7efefe0f825713",
+  "commit": "06cb69a7a80e0b7b00b0c7ddf7937780ce5950d9",
   "zip": {
-    "indirizzo": "https://github.com/gilan65/AlgoDesign/releases/download/v1.0.1/AlgoDesign-Core-1.0.1.zip",
-    "nome": "AlgoDesign-Core-1.0.1.zip",
-    "sha256": "c65d3340269d2fa278cd220c3f8bed97ef4ceff484bc941ee82b120e15b2c9de"
+    "indirizzo": "https://github.com/gilan65/AlgoDesign/releases/download/v1.1.1/AlgoDesign-Core-1.1.1.zip",
+    "nome": "AlgoDesign-Core-1.1.1.zip",
+    "sha256": "a9a22efea1309c2976128d773b1f43ed43122e6d1495cc01c19897e8dafb212c"
   },
   "file": {
-    "percorso": "AlgoDesign-Core-1.0.1/algodesign-core.cjs",
-    "sha256": "15dcf77094ef89d6975818cc85d07d866f97f70c90cc9411c4cd4a01b4160779"
+    "percorso": "AlgoDesign-Core-1.1.1/algodesign-core.cjs",
+    "sha256": "a45ee8cd8d2bf5e04377aec66706c117f4143b97913a0ace882e78dd8246fda2"
   },
-  "licenza": "AlgoDesign-Core-1.0.1/LICENSE",
+  "licenza": "AlgoDesign-Core-1.1.1/LICENSE",
   "sorgenti": {
     "punto_ingresso": "app/entrypoint/index.ts",
     "punto_ingresso_sha256": "6642bf76dfc25f242cbe273645558027a66ec9b213cd41348a1990e2a4df3eff",
