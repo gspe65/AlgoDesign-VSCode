@@ -94,6 +94,9 @@ export type Fotografia = {
   readonly lingue: readonly { readonly nome: string; readonly attivo: boolean }[];
   readonly funzioni: readonly { readonly nome: string; readonly attiva: boolean }[];
   readonly voci: readonly string[];
+  /** La forma del segno di ogni voce, dallo stile che il browser applica: «tondo» per un errore, «triangolo» per un avviso;
+   *  se il punto esclamativo non sta in mezzo al segno (a metà o poco sotto) lo dice. */
+  readonly formeDeiSegni: readonly string[];
   readonly rigaInCima: number | null;
   /** L'ultima riga del codice che si vede, e se il codice è scorso fino in fondo (allora la riga cercata può non stare in cima). */
   readonly rigaInFondo: number | null;

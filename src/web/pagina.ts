@@ -430,7 +430,8 @@ function disegna(s: Stato): void {
   // Le segnalazioni: sotto il disegno, o sopra il codice col riquadro chiuso (solo se ce ne sono).
   const elenco = el("ul", { class: "voci" });
   m.segnalazioni.forEach((v, i) => {
-    const segno = el("span", { class: `segno ${v.genere}`, "aria-hidden": "true" }, v.genere === "errore" ? "!" : "?");
+    // Il segno dell'elenco ha la forma del bollino nel disegno: un tondo per un errore, un triangolo per un avviso (nel foglio di stile).
+    const segno = el("span", { class: `segno ${v.genere}`, "aria-hidden": "true" }, "!");
     const testo = v.funzione === null ? el("span", { class: "voce", id: `voce-${i}`, tabindex: "-1" }, v.testo) : el("button", { type: "button", class: "voce", id: `voce-${i}`, "data-funzione": v.funzione, ...(v.blocco !== null ? { "data-blocco": v.blocco } : {}) }, v.testo);
     if (v.funzione !== null) {
       const f = v.funzione;
@@ -744,6 +745,15 @@ function fotografia(): Fotografia {
     lingue: stato === null ? [] : pulsanti(stato.testi.lingua),
     funzioni: [...document.querySelectorAll<HTMLElement>("[role=tab]")].map((t) => ({ nome: t.textContent ?? "", attiva: t.getAttribute("aria-selected") === "true" })),
     voci: [...document.querySelectorAll<HTMLElement>(".voci li")].map((l) => l.innerText),
+    formeDeiSegni: [...document.querySelectorAll<HTMLElement>(".voci li .segno")].map((s) => {
+      const stile = getComputedStyle(s);
+      const forma = stile.clipPath.startsWith("polygon(") ? "triangolo" : stile.borderTopLeftRadius === "50%" ? "tondo" : "altro";
+      const riga = document.createRange();
+      riga.selectNodeContents(s);
+      const [segno, testo] = [s.getBoundingClientRect(), riga.getBoundingClientRect()];
+      const posto = ((testo.top + testo.bottom) / 2 - segno.top) / segno.height;
+      return posto > 0.4 && posto < 0.7 ? forma : `${forma} col testo fuori posto`;
+    }),
     rigaInCima,
     rigaInFondo,
     codiceInFondo: pre !== null && pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 2,
