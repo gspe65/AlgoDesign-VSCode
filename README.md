@@ -20,7 +20,7 @@ L'impostazione **`algo.pseudocodifica`** (spenta di partenza) aggiunge ai lingua
 
 ## Installarla
 
-Dalla [pagina delle release](https://github.com/gspe65/AlgoDesign-VSCode/releases) si scarica il file `AlgoDesign-Code-<versione>.vsix` dell'ultima release, poi nell'editor: «Estensioni», menu «···», «Installa da VSIX…». Da riga di comando:
+Dalla [pagina delle release](https://github.com/gilan65/AlgoDesign-VSCode/releases) si scarica il file `AlgoDesign-Code-<versione>.vsix` dell'ultima release, poi nell'editor: «Estensioni», menu «···», «Installa da VSIX…». Da riga di comando:
 
 ```
 codium --install-extension AlgoDesign-Code-<versione>.vsix
@@ -33,7 +33,7 @@ codium --install-extension AlgoDesign-Code-<versione>.vsix
 Il pacchetto lo costruisce la corsa delle GitHub Actions di questo repository, a ogni etichetta, **una volta sola**. Lo stesso file viene provato con VSCodium (la versione è scritta nella nota di ogni release) su Windows, Ubuntu (con uno schermo virtuale) e macOS. La release si crea solo se le prove sono verdi su Windows, Ubuntu e macOS; se GitHub non dà la macchina di uno dei sistemi, la release può uscire senza quel sistema, e la sua nota lo dice. Il file porta un'attestazione della sua provenienza, che si verifica con:
 
 ```
-gh attestation verify AlgoDesign-Code-<versione>.vsix -R gspe65/AlgoDesign-VSCode
+gh attestation verify AlgoDesign-Code-<versione>.vsix -R gilan65/AlgoDesign-VSCode
 ```
 
 Il codice, gli errori e il disegno li dà il nucleo di AlgoDesign, `algodesign-core.cjs`, non copiato in questo repository: è il file della release di AlgoDesign che `nucleo.json` nomina, confrontato con le impronte dello zip e del file scritte lì. La pagina esegue lo stesso file che usa l'estensione, e il browser dell'editor lo esegue solo se ha l'impronta di `nucleo.json`.
