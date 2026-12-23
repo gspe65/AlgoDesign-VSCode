@@ -1,3 +1,5 @@
+Lo sviluppo continua su [`gilan65/AlgoDesign-VSCode`](https://github.com/gilan65/AlgoDesign-VSCode).
+
 # AlgoDesign-VSCode
 
 Un'estensione per VSCodium e Visual Studio Code che apre i flowchart di [AlgoDesign](https://github.com/gilan65/AlgoDesign) (i file `.algo`) in una pagina in sola lettura, col disegno, il codice generato e gli errori del flowchart.
